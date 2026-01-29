@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Question 💕</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background: linear-gradient(135deg, #ff758c, #ff7eb3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .container {
+            background: white;
+            padding: 30px 40px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+            max-width: 400px;
+        }
+
+        img {
+            width: 100%;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #ff4d6d;
+            margin-bottom: 20px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        button {
+            border: none;
+            border-radius: 12px;
+            padding: 12px 20px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        #yesBtn {
+            background: #ff4d6d;
+            color: white;
+        }
+
+        #noBtn {
+            background: #ddd;
+        }
+
+        .message {
+            margin-top: 15px;
+            font-size: 18px;
+            color: #444;
+            min-height: 24px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <img src="love.jpg" alt="love">
+    <h1>Do you love me? 💖</h1>
+
+    <div class="buttons">
+        <button id="yesBtn">Yes</button>
+        <button id="noBtn">No</button>
+    </div>
+
+    <div class="message" id="message"></div>
+</div>
+
+<script>
+    const noMessages = [
+        "Are you sure?",
+        "Really sure?",
+        "Serious?",
+        "Last chance!",
+        "Think again 😢",
+        "You don't mean that...",
+        "Come on 🥺",
+        "Don't break my heart 💔"
+    ];
+
+    let noClickCount = 0;
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const message = document.getElementById("message");
+
+    noBtn.addEventListener("click", () => {
+        message.textContent = noMessages[noClickCount % noMessages.length];
+
+        // Yes büyüsün
+        const currentSize = parseFloat(window.getComputedStyle(yesBtn).fontSize);
+        yesBtn.style.fontSize = (currentSize + 8) + "px";
+        yesBtn.style.padding = "20px 30px";
+
+        noClickCount++;
+
+        // Ekranı YES kaplasın
+        if (noClickCount > 7) {
+            yesBtn.style.position = "fixed";
+            yesBtn.style.top = "0";
+            yesBtn.style.left = "0";
+            yesBtn.style.width = "100vw";
+            yesBtn.style.height = "100vh";
+            yesBtn.style.fontSize = "60px";
+            yesBtn.textContent = "YES 💖";
+            noBtn.style.display = "none";
+        }
+    });
+
+    yesBtn.addEventListener("click", () => {
+        document.body.innerHTML = `
+            <div style="
+                height:100vh;
+                display:flex;
+                flex-direction:column;
+                justify-content:center;
+                align-items:center;
+                background:linear-gradient(135deg,#ff758c,#ff7eb3);
+                color:white;
+                font-family:Poppins;
+                text-align:center;
+            ">
+                <h1 style="font-size:50px;">I knew it 😍</h1>
+                <p style="font-size:28px;">I love you so much 💕</p>
+            </div>
+        `;
+    });
+</script>
+
+</body>
+</html>
